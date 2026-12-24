@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="kn-icon-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#141923"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+    <linearGradient id="kn-icon-ice" x1="42" y1="30" x2="86" y2="98" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9DD4FC"/>
+      <stop offset="100%" stop-color="#5BA8E6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#kn-icon-bg)" stroke="#232D3F" stroke-width="2"/>
+  <path d="M64 24L98 37.5V61.5C98 83.6 82.8 100.1 64 105C45.2 100.1 30 83.6 30 61.5V37.5L64 24Z"
+        fill="#101520" stroke="rgba(124, 196, 250, 0.28)" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="64" cy="56" r="11" stroke="url(#kn-icon-ice)" stroke-width="4.2"/>
+  <circle cx="64" cy="56" r="3.5" fill="#7CC4FA"/>
+  <path d="M64 67V85M64 78.5H72.5M64 85H70" stroke="url(#kn-icon-ice)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

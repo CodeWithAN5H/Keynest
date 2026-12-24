@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keynest — Design System & Component Reference</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components.css" />
+  <style>
+    .ds-layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-5) var(--space-12);
+    }
+    .ds-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-8);
+    }
+    .ds-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .ds-section {
+      margin-bottom: var(--space-10);
+    }
+    .ds-section__title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+      margin: 0 0 var(--space-1);
+    }
+    .ds-section__desc {
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin: 0 0 var(--space-4);
+    }
+    .ds-swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: var(--space-3);
+    }
+    .ds-swatch {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .ds-swatch__color {
+      height: 54px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .ds-swatch__meta {
+      padding: var(--space-3);
+      font-size: var(--text-xs);
+    }
+    .ds-swatch__name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .ds-swatch__hex {
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .ds-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-4);
+    }
+    .ds-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .ds-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: var(--space-2);
+    }
+    .ds-icon-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: var(--space-3);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: var(--text-xs);
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="ds-layout">
+    <header class="ds-header">
+      <div class="ds-brand">
+        <img src="../assets/branding/keynest-logo.svg" alt="Keynest logo" width="40" height="40" />
+        <div>
+          <h1 style="margin:0;font-size:var(--text-xl);font-weight:600;">Keynest Design System</h1>
+          <p style="margin:2px 0 0;font-size:var(--text-xs);color:var(--text-secondary);">Dark-first tokens, typography, icons, and interactive components</p>
+        </div>
+      </div>
+      <div class="ds-row">
+        <a href="../index.html" class="kn-btn kn-btn--secondary" style="text-decoration:none;">Prototype Hub</a>
+        <a href="../prototypes/android/index.html" class="kn-btn kn-btn--ghost" style="text-decoration:none;">Android</a>
+        <a href="../prototypes/windows/index.html" class="kn-btn kn-btn--ghost" style="text-decoration:none;">Windows</a>
+      </div>
+    </header>
+
+    <section class="ds-section">
+      <h2 class="ds-section__title">Color Palette</h2>
+      <p class="ds-section__desc">Near-black canvas, deep charcoal layers, ice blue primary accent, and muted semantic indicators.</p>
+      <div class="ds-swatches" id="swatchGrid"></div>
+    </section>
+
+    <section class="ds-section">
+      <h2 class="ds-section__title">Typography &amp; Hierarchy</h2>
+      <p class="ds-section__desc">Clean sans-serif UI text paired with monospace for secrets, hashes, and recovery codes.</p>
+      <div class="kn-card" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="font-size:var(--text-2xl);font-weight:600;letter-spacing:-0.02em;">Page Heading — 24px / 600</div>
+        <div style="font-size:var(--text-lg);font-weight:600;">Section Title — 17px / 600</div>
+        <div style="font-size:var(--text-base);color:var(--text-primary);">Body Copy — 15px / 400. Comfortable readability across Android and Windows.</div>
+        <div style="font-size:var(--text-sm);color:var(--text-secondary);">Secondary Metadata — 13px / 400. Last accessed 2 hours ago • Folder: Development</div>
+        <div style="font-family:var(--font-mono);font-size:var(--text-sm);color:var(--accent-primary);">Monospace Secret — kN9#vQ2!mX8pL4@zW7</div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2 class="ds-section__title">Interactive Controls &amp; Privacy Fields</h2>
+      <p class="ds-section__desc">Buttons, inputs, segmented controls, masked secrets, and native accessible dialogs.</p>
+      <div class="ds-grid-2">
+        <div class="kn-card" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="ds-row">
+            <button type="button" class="kn-btn kn-btn--primary" id="demoToastBtn">Primary Action</button>
+            <button type="button" class="kn-btn kn-btn--secondary">Secondary</button>
+            <button type="button" class="kn-btn kn-btn--ghost">Ghost</button>
+            <button type="button" class="kn-btn kn-btn--danger" id="openDialogBtn">Destructive</button>
+          </div>
+          <div class="kn-input-wrap">
+            <span class="kn-input-icon" id="searchIconSlot"></span>
+            <input type="search" class="kn-input kn-input--with-icon" placeholder="Search vault entries, notes, or tools..." aria-label="Search demo" />
+          </div>
+          <div class="ds-row" style="justify-content:space-between;">
+            <div class="kn-segmented" role="tablist" aria-label="Filter demo">
+              <button type="button" class="kn-segmented__item is-active" role="tab" aria-selected="true">All</button>
+              <button type="button" class="kn-segmented__item" role="tab" aria-selected="false">Passwords</button>
+              <button type="button" class="kn-segmented__item" role="tab" aria-selected="false">Notes</button>
+            </div>
+            <button type="button" class="kn-switch" role="switch" aria-checked="true" aria-label="Biometric unlock" id="demoSwitch">
+              <span class="kn-switch__thumb"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="kn-card" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="ds-row">
+            <span class="kn-badge kn-badge--ice">2FA Enabled</span>
+            <span class="kn-badge kn-badge--success">Protected</span>
+            <span class="kn-badge kn-badge--warning">Review Needed</span>
+            <span class="kn-badge kn-badge--danger">Exposed</span>
+          </div>
+          <div>
+            <div style="font-size:var(--text-xs);color:var(--text-secondary);margin-bottom:6px;">Masked Secret Field (Hidden by default)</div>
+            <div class="kn-secret-box">
+              <span class="kn-secret-box__value is-masked" id="demoSecretText" data-secret="kN9#vQ2!mX8pL4@zW7">••••••••••••••••••</span>
+              <div class="kn-secret-box__actions">
+                <button type="button" class="kn-btn kn-btn--ghost kn-btn--icon" id="toggleSecretBtn" aria-label="Reveal secret"></button>
+                <button type="button" class="kn-btn kn-btn--ghost kn-btn--icon" id="copySecretBtn" aria-label="Copy secret"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ds-section">
+      <h2 class="ds-section__title">Iconography</h2>
+      <p class="ds-section__desc">Uniform 1.9px–2px stroke SVG icon set used across Android and Windows.</p>
+      <div class="ds-icon-grid" id="iconGrid"></div>
+    </section>
+  </div>
+
+  <dialog class="kn-dialog" id="confirmDialog" aria-labelledby="confirmDialogTitle">
+    <h1 class="kn-dialog__title" id="confirmDialogTitle">Delete Vault Entry?</h1>
+    <p class="kn-dialog__desc">This permanently removes the encrypted entry from your local vault. This action cannot be undone unless you have a recent backup.</p>
+    <form method="dialog" class="kn-dialog__actions">
+      <button type="submit" value="cancel" class="kn-btn kn-btn--secondary" autofocus>Cancel</button>
+      <button type="submit" value="delete" class="kn-btn kn-btn--danger">Delete Entry</button>
+    </form>
+  </dialog>
+
+  <div class="kn-toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script src="icons.js"></script>
+  <script>
+    const swatches = [
+      { name: 'Primary Background', hex: '#090B10' },
+      { name: 'Secondary Charcoal', hex: '#10141D' },
+      { name: 'Card Surface', hex: '#161C28' },
+      { name: 'Elevated Surface', hex: '#1D2535' },
+      { name: 'Ice Blue Accent', hex: '#7CC4FA' },
+      { name: 'Muted Blue', hex: '#4B7BA6' },
+      { name: 'Soft White Text', hex: '#F1F5F9' },
+      { name: 'Muted Grey Text', hex: '#94A3B8' }
+    ];
+    document.getElementById('swatchGrid').innerHTML = swatches.map(s => `
+      <div class="ds-swatch">
+        <div class="ds-swatch__color" style="background:${s.hex};"></div>
+        <div class="ds-swatch__meta">
+          <div class="ds-swatch__name">${s.name}</div>
+          <div class="ds-swatch__hex">${s.hex}</div>
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('searchIconSlot').innerHTML = KeynestIcons.search;
+    document.getElementById('toggleSecretBtn').innerHTML = KeynestIcons.eye;
+    document.getElementById('copySecretBtn').innerHTML = KeynestIcons.copy;
+
+    document.getElementById('iconGrid').innerHTML = Object.entries(KeynestIcons).map(([name, svg]) => `
+      <div class="ds-icon-cell">${svg}<span>${name}</span></div>
+    `).join('');
+
+    function showToast(msg) {
+      const region = document.getElementById('toastRegion');
+      const el = document.createElement('div');
+      el.className = 'kn-toast';
+      el.innerHTML = `<span style="color:var(--accent-primary);display:flex;">${KeynestIcons.check}</span><span>${msg}</span>`;
+      region.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+
+    document.getElementById('demoToastBtn').addEventListener('click', () => showToast('Action completed smoothly'));
+
+    document.querySelectorAll('.kn-segmented__item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('.kn-segmented__item').forEach(b => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    const sw = document.getElementById('demoSwitch');
+    sw.addEventListener('click', () => {
+      const next = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', String(next));
+      showToast(next ? 'Biometric unlock enabled' : 'Biometric unlock disabled');
+    });
+
+    let revealed = false;
+    const secretEl = document.getElementById('demoSecretText');
+    const toggleBtn = document.getElementById('toggleSecretBtn');
+    toggleBtn.addEventListener('click', () => {
+      revealed = !revealed;
+      secretEl.textContent = revealed ? secretEl.dataset.secret : '••••••••••••••••••';
+      secretEl.classList.toggle('is-masked', !revealed);
+      toggleBtn.innerHTML = revealed ? KeynestIcons.eyeOff : KeynestIcons.eye;
+    });
+
+    document.getElementById('copySecretBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(secretEl.dataset.secret).catch(() => {});
+      showToast('Secret copied to clipboard');
+    });
+
+    const dialog = document.getElementById('confirmDialog');
+    document.getElementById('openDialogBtn').addEventListener('click', () => dialog.showModal());
+    dialog.addEventListener('close', () => {
+      if (dialog.returnValue === 'delete') showToast('Confirmed destructive action');
+      dialog.returnValue = '';
+    });
+  </script>
+</body>
+</html>

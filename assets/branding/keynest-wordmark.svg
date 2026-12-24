@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 88" width="360" height="88" fill="none">
+  <defs>
+    <linearGradient id="kn-wm-shield" x1="12" y1="8" x2="76" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2333"/>
+      <stop offset="100%" stop-color="#0F141E"/>
+    </linearGradient>
+    <linearGradient id="kn-wm-ice" x1="28" y1="20" x2="60" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9DD4FC"/>
+      <stop offset="100%" stop-color="#5BA8E6"/>
+    </linearGradient>
+  </defs>
+  <!-- Logo Mark -->
+  <path d="M44 8L76 20.5V42.5C76 62.5 62 77.2 44 81.5C26 77.2 12 62.5 12 42.5V20.5L44 8Z"
+        fill="url(#kn-wm-shield)" stroke="#2A364B" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="44" cy="38" r="9.5" stroke="url(#kn-wm-ice)" stroke-width="3.5"/>
+  <circle cx="44" cy="38" r="3" fill="#7CC4FA"/>
+  <path d="M44 47.5V62.5M44 56.5H51M44 62.5H49" stroke="url(#kn-wm-ice)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Wordmark -->
+  <text x="96" y="49" fill="#F1F5F9" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.03em">Keynest</text>
+  <text x="97" y="68" fill="#94A3B8" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="400" letter-spacing="0.02em">A secure home for your digital life.</text>
+</svg>

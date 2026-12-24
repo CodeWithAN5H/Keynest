@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keynest — UI &amp; Prototype Hub</title>
+  <link rel="stylesheet" href="design-system/tokens.css" />
+  <link rel="stylesheet" href="design-system/components.css" />
+  <style>
+    .hub-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: var(--space-10) var(--space-5);
+    }
+    .hub-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-6);
+      padding-bottom: var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: var(--space-8);
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: var(--space-4);
+    }
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-4);
+      text-decoration: none;
+      color: inherit;
+    }
+  </style>
+</head>
+<body>
+  <main class="hub-wrap">
+    <header class="hub-hero">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <img src="assets/branding/keynest-app-icon.svg" alt="Keynest App Icon" width="60" height="60" />
+        <div>
+          <h1 style="margin:0;font-size:var(--text-2xl);font-weight:600;letter-spacing:-0.02em;">Keynest UI &amp; Prototypes</h1>
+          <p style="margin:4px 0 0;font-size:var(--text-sm);color:var(--text-secondary);">A secure home for your digital life. Reference prototypes for Android &amp; Windows.</p>
+        </div>
+      </div>
+      <span class="kn-badge kn-badge--ice">Dark-First Design System</span>
+    </header>
+
+    <section class="hub-grid">
+      <a href="prototypes/android/index.html" class="kn-card kn-card--interactive hub-card">
+        <div>
+          <span class="kn-badge kn-badge--ice">Mobile-First</span>
+          <h2 style="margin:12px 0 6px;font-size:var(--text-lg);font-weight:600;">Android Prototype</h2>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-secondary);">Animated bottom navigation, touch-friendly cards, Vault detail views, Toolbox utilities, and App Switcher privacy shield.</p>
+        </div>
+        <span class="kn-btn kn-btn--primary" style="align-self:flex-start;">Open Android →</span>
+      </a>
+
+      <a href="prototypes/windows/index.html" class="kn-card kn-card--interactive hub-card">
+        <div>
+          <span class="kn-badge kn-badge--ice">Desktop</span>
+          <h2 style="margin:12px 0 6px;font-size:var(--text-lg);font-weight:600;">Windows Prototype</h2>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-secondary);">Persistent sidebar, split-pane master-detail Vault &amp; Toolbox, Ctrl+K quick search, and Privacy Window masking.</p>
+        </div>
+        <span class="kn-btn kn-btn--primary" style="align-self:flex-start;">Open Windows →</span>
+      </a>
+
+      <a href="prototypes/intro/index.html" class="kn-card kn-card--interactive hub-card">
+        <div>
+          <span class="kn-badge">Launch Experience</span>
+          <h2 style="margin:12px 0 6px;font-size:var(--text-lg);font-weight:600;">Intro &amp; Silent Init</h2>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-secondary);">Logo &amp; wordmark reveal paired with non-blocking background initialization across fast, normal, and slow storage modes.</p>
+        </div>
+        <span class="kn-btn kn-btn--secondary" style="align-self:flex-start;">Open Intro Demo →</span>
+      </a>
+
+      <a href="design-system/index.html" class="kn-card kn-card--interactive hub-card">
+        <div>
+          <span class="kn-badge">Tokens &amp; UI</span>
+          <h2 style="margin:12px 0 6px;font-size:var(--text-lg);font-weight:600;">Design System Reference</h2>
+          <p style="margin:0;font-size:var(--text-sm);color:var(--text-secondary);">Color swatches, typography scale, SVG iconography, masked secret fields, switches, and accessible native dialogs.</p>
+        </div>
+        <span class="kn-btn kn-btn--secondary" style="align-self:flex-start;">Open Design System →</span>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

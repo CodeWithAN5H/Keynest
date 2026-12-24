@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="kn-shield-grad" x1="20" y1="12" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A2333"/>
+      <stop offset="100%" stop-color="#0F141E"/>
+    </linearGradient>
+    <linearGradient id="kn-ice-grad" x1="40" y1="28" x2="88" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9DD4FC"/>
+      <stop offset="100%" stop-color="#5BA8E6"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer architectural shield / nest frame -->
+  <path d="M64 10L110 28V60C110 89.5 89.8 111.4 64 118C38.2 111.4 18 89.5 18 60V28L64 10Z"
+        fill="url(#kn-shield-grad)" stroke="#2A364B" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Inner protective nest facet -->
+  <path d="M64 20L100 34.5V60C100 83.2 84.4 100.8 64 106.5C43.6 100.8 28 83.2 28 60V34.5L64 20Z"
+        stroke="rgba(124, 196, 250, 0.22)" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- Geometric Key / Nest Core -->
+  <circle cx="64" cy="54" r="14" stroke="url(#kn-ice-grad)" stroke-width="5"/>
+  <circle cx="64" cy="54" r="4.5" fill="#7CC4FA"/>
+  <path d="M64 68V90M64 82H74M64 90H71" stroke="url(#kn-ice-grad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

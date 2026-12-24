@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keynest — Intro Animation &amp; Silent Initialization Prototype</title>
+  <link rel="stylesheet" href="../../design-system/tokens.css" />
+  <link rel="stylesheet" href="../../design-system/components.css" />
+  <style>
+    body {
+      min-height: 100dvh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow-x: hidden;
+    }
+
+    .intro-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-5);
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+    }
+
+    .intro-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+      background: radial-gradient(circle at 50% 42%, rgba(124, 196, 250, 0.06) 0%, transparent 55%), var(--bg-primary);
+    }
+
+    .intro-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      transition: opacity var(--duration-slow) var(--ease-out-expo),
+                  transform var(--duration-slow) var(--ease-out-expo);
+    }
+
+    .intro-screen.is-exiting {
+      opacity: 0;
+      transform: scale(0.97) translateY(-6px);
+      pointer-events: none;
+    }
+
+    .intro-logo {
+      width: 76px;
+      height: 76px;
+      opacity: 0;
+      transform: scale(0.88) translateY(8px);
+      animation: logo-enter 480ms var(--ease-out-expo) forwards;
+    }
+
+    .intro-name {
+      margin: var(--space-4) 0 0;
+      font-size: 1.75rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: text-enter 420ms var(--ease-out-expo) 140ms forwards;
+    }
+
+    .intro-tagline {
+      margin: var(--space-1) 0 0;
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      opacity: 0;
+      transform: translateY(6px);
+      animation: text-enter 420ms var(--ease-out-expo) 230ms forwards;
+    }
+
+    .intro-loader {
+      margin-top: var(--space-6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      opacity: 0;
+      transition: opacity 220ms var(--ease-standard);
+    }
+
+    .intro-loader.is-visible {
+      opacity: 1;
+    }
+
+    .intro-progress-track {
+      width: 160px;
+      height: 3px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface-elevated);
+      overflow: hidden;
+    }
+
+    .intro-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-primary);
+      border-radius: var(--radius-full);
+      transition: width 180ms var(--ease-standard);
+    }
+
+    .intro-status-text {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .ready-card {
+      position: absolute;
+      width: min(460px, calc(100% - 32px));
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--duration-slow) var(--ease-out-expo),
+                  transform var(--duration-slow) var(--ease-out-expo);
+    }
+
+    .ready-card.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .init-log {
+      margin-top: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-3);
+    }
+
+    .init-log__row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @keyframes logo-enter {
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes text-enter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-logo, .intro-name, .intro-tagline {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro-toolbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="../../index.html" class="kn-btn kn-btn--ghost" style="text-decoration:none;padding:6px 10px;">← Hub</a>
+      <span style="font-size:var(--text-sm);font-weight:600;">Intro &amp; Silent Initialization Prototype</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+      <span style="font-size:var(--text-xs);color:var(--text-secondary);">Simulate Init Speed:</span>
+      <button type="button" class="kn-chip is-active" data-speed="fast">Fast (350ms)</button>
+      <button type="button" class="kn-chip" data-speed="normal">Normal (900ms)</button>
+      <button type="button" class="kn-chip" data-speed="slow">Slow Storage (2600ms)</button>
+      <button type="button" class="kn-btn kn-btn--primary" id="replayBtn" style="min-height:32px;padding:6px 12px;">Replay</button>
+    </div>
+  </header>
+
+  <main class="intro-stage">
+    <section class="intro-screen" id="introScreen" aria-label="Application launch intro">
+      <img src="../../assets/branding/keynest-logo.svg" alt="Keynest" class="intro-logo" id="introLogo" />
+      <h1 class="intro-name" id="introName">Keynest</h1>
+      <p class="intro-tagline" id="introTagline">A secure home for your digital life.</p>
+
+      <div class="intro-loader" id="introLoader" aria-live="polite">
+        <div class="intro-progress-track">
+          <div class="intro-progress-bar" id="progressBar"></div>
+        </div>
+        <div class="intro-status-text" id="statusText">Initializing encrypted storage…</div>
+      </div>
+    </section>
+
+    <section class="kn-card ready-card" id="readyCard" aria-label="Main application ready">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="../../assets/branding/keynest-logo.svg" alt="" width="32" height="32" />
+          <div>
+            <h2 style="margin:0;font-size:var(--text-base);font-weight:600;">Vault Ready</h2>
+            <p style="margin:2px 0 0;font-size:var(--text-xs);color:var(--text-secondary);" id="readyMeta">Transitioned seamlessly</p>
+          </div>
+        </div>
+        <span class="kn-badge kn-badge--success">Initialized</span>
+      </div>
+
+      <div class="init-log" id="initLog"></div>
+
+      <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;">
+        <a href="../android/index.html" class="kn-btn kn-btn--secondary" style="text-decoration:none;">Open Android App</a>
+        <a href="../windows/index.html" class="kn-btn kn-btn--primary" style="text-decoration:none;">Open Windows App</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const services = [
+      'Local encrypted database',
+      'Secure keystore binding',
+      'Theme & user preferences',
+      'Vault index & lock state',
+      'App configuration'
+    ];
+
+    let speedMode = 'fast';
+    let runId = 0;
+
+    document.querySelectorAll('[data-speed]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-speed]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        speedMode = btn.dataset.speed;
+        runIntro();
+      });
+    });
+
+    document.getElementById('replayBtn').addEventListener('click', runIntro);
+
+    async function runIntro() {
+      const currentRun = ++runId;
+      const introScreen = document.getElementById('introScreen');
+      const readyCard = document.getElementById('readyCard');
+      const loader = document.getElementById('introLoader');
+      const progressBar = document.getElementById('progressBar');
+      const statusText = document.getElementById('statusText');
+      const initLog = document.getElementById('initLog');
+
+      // Reset animations cleanly
+      introScreen.classList.remove('is-exiting');
+      readyCard.classList.remove('is-visible');
+      loader.classList.remove('is-visible');
+      progressBar.style.width = '0%';
+      initLog.innerHTML = '';
+
+      for (const id of ['introLogo', 'introName', 'introTagline']) {
+        const el = document.getElementById(id);
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      }
+
+      const totalMs = speedMode === 'fast' ? 350 : speedMode === 'normal' ? 900 : 2600;
+      const stepMs = Math.round(totalMs / services.length);
+      const start = performance.now();
+
+      // Only show subtle loader if initialization takes longer than 650ms
+      const loaderTimer = setTimeout(() => {
+        if (currentRun === runId) loader.classList.add('is-visible');
+      }, 650);
+
+      const timings = [];
+      for (let i = 0; i < services.length; i++) {
+        if (currentRun !== runId) return;
+        statusText.textContent = `Loading ${services[i].toLowerCase()}…`;
+        await new Promise(r => setTimeout(r, stepMs));
+        if (currentRun !== runId) return;
+        const pct = Math.round(((i + 1) / services.length) * 100);
+        progressBar.style.width = `${pct}%`;
+        timings.push({ name: services[i], ms: Math.round(performance.now() - start) });
+      }
+
+      clearTimeout(loaderTimer);
+      const elapsed = Math.round(performance.now() - start);
+
+      // Immediately transition once initialization completes (no artificial delay)
+      introScreen.classList.add('is-exiting');
+      document.getElementById('readyMeta').textContent =
+        `Completed in ${elapsed}ms (${speedMode} mode — zero artificial delay)`;
+      initLog.innerHTML = timings.map(t =>
+        `<div class="init-log__row"><span>✓ ${t.name}</span><span style="color:var(--accent-primary);">${t.ms}ms</span></div>`
+      ).join('');
+
+      setTimeout(() => {
+        if (currentRun === runId) readyCard.classList.add('is-visible');
+      }, 220);
+    }
+
+    runIntro();
+  </script>
+</body>
+</html>
