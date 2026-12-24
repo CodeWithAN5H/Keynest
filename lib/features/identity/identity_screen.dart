@@ -66,8 +66,9 @@ class _IdentityScreenState extends State<IdentityScreen> {
 
     final categories = <IdentityCategory>[];
     for (final account in app.accounts) {
-      if (!categories.contains(account.category))
+      if (!categories.contains(account.category)) {
         categories.add(account.category);
+      }
     }
 
     final itemById = {for (final item in app.items) item.id: item};

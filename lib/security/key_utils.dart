@@ -215,12 +215,15 @@ String estimateCrackTime(int bits, {double guessesPerSecond = 1e10}) {
   if (log10Days < 3.3) return '${(pow(10, log10Days) / 30.44).round()} months';
   final log10Years = log10Days - log(365.25) / ln10;
   if (log10Years < 3) return '${pow(10, log10Years).round()} years';
-  if (log10Years < 6)
+  if (log10Years < 6) {
     return '${(pow(10, log10Years) / 1000).toStringAsFixed(1)} thousand years';
-  if (log10Years < 9)
+  }
+  if (log10Years < 9) {
     return '${(pow(10, log10Years) / 1e6).toStringAsFixed(1)} million years';
-  if (log10Years < 12)
+  }
+  if (log10Years < 12) {
     return '${(pow(10, log10Years) / 1e9).toStringAsFixed(1)} billion years';
+  }
   return 'practically infeasible';
 }
 
